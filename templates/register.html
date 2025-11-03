@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm p-4">
+      <h4 class="mb-3">Buat akunmu</h4>
+      <form method="post" autocomplete="off" novalidate id="registerForm">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" name="username" class="form-control" required minlength="3" placeholder="username">
+          <div class="form-text">Hanya terlihat olehmu . gunakan nama yang unik.</div>
+        </div>
+        <div class="mb-3 position-relative">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <input id="regPassword" type="password" name="password" class="form-control" required minlength="6" placeholder="password">
+            <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('regPassword')" aria-label="Toggle password visibility"><i class="bi bi-eye"></i></button>
+          </div>
+          <div class="form-text">Password sudah di hash disisi server.</div>
+        </div>
+        <button class="btn btn-primary w-100">Daftar</button>
+      </form>
+      <div class="text-center mt-3 small text-muted">Sudah punya akun? <a href="{{ url_for('login') }}">Login</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow-sm p-4">
+      <h4 class="mb-3">Daftar</h4>
+      <form method="post" autocomplete="off" id="loginForm">
+        <div class="mb-3">
+          <label class="form-label">Username</label>
+          <input type="text" name="username" class="form-control" required placeholder="Masukkan username">
+        </div>
+        <div class="mb-3 position-relative">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <input id="loginPassword" type="password" name="password" class="form-control" required placeholder="Masukkan password">
+            <button class="btn btn-outline-secondary" type="button" onclick="togglePassword('loginPassword')" aria-label="Toggle password visibility"><i class="bi bi-eye"></i></button>
+          </div>
+        </div>
+        <div class="d-grid gap-2">
+          <button class="btn btn-success">Login</button>
+        </div>
+      </form>
+      <div class="text-center mt-3 small text-muted">Belum punya akun? <a href="{{ url_for('register') }}">Daftarkan saja</a></div>
+    </div>
+  </div>
+</div>
+{% endblock %}
